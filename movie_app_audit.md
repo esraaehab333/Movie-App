@@ -78,7 +78,7 @@ lib/
 │   ├── services/
 │   │   └── services_locator.dart     # GetIt DI setup for all layers
 │   ├── usecase/
-│   │   └── base_usecase.dart         # BaseUsecase<T,P> + NoParemeters (typo)
+│   │   └── base_usecase.dart         # BaseBecause<T,P> + NoParameters (typo)
 │   └── utils/
 │       ├── app_constances.dart       # ⚠️ CRITICAL: Hardcoded TMDB API key exposed
 │       ├── dummy.dart                # Dummy movie list (used nowhere — dead code)
@@ -430,7 +430,7 @@ imageUrl: ApiConstance.imageUrl(recommendation.backdropPath ?? '/placeholder.jpg
 | File | `dummy (1).dart` | `movie_detail_dummy.dart` (or deleted) |
 | Folder | `entites/` | `entities/` |
 | Class field | `Movie.relaesDate` | `Movie.releaseDate` |
-| Class | `NoParemeters` | `NoParameters` |
+| Class | `NoParameters` | `NoParameters` |
 | Class | `ApiConstance` | `ApiConstants` |
 | File | `app_constances.dart` | `app_constants.dart` |
 | Package name | `move_app` | `movie_app` |
@@ -661,7 +661,7 @@ Upgrade `bloc`/`flutter_bloc` from `^8.x` to `^9.x`. The current BLoC implementa
 
 ### What NOT to Touch (Yet)
 - The `carrier_slider`, `animate_do`, `shimmer`, `google_fonts` packages — they work correctly
-- The `BaseUsecase` abstraction — it's correct; just fix the name typo
+- The `BaseBecause` abstraction — it's correct; just fix the name typo
 - The `GetIt` DI setup — it works; only add the Dio singleton
 
 ---

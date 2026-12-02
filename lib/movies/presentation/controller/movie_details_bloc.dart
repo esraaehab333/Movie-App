@@ -17,7 +17,7 @@ class MovieDetailsBloc extends Bloc<MovieDetailsEvent, MovieDetailsState> {
     on<GetMovieDetailsEvent>(_getMovieDetails);
     on<GetMovieRecommendationEvent>(_getRecommendation);
   }
-  final GetMovieDetailsUsecase getMovieDetailsUsecase;
+  final GetMovieDetailsUseCase getMovieDetailsUsecase;
   final GetRecommendationUseCase getRecommendationUseCase;
   FutureOr<void> _getMovieDetails(
       GetMovieDetailsEvent event, Emitter<MovieDetailsState> emit) async {

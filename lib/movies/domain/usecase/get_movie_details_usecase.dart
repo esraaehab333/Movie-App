@@ -5,11 +5,11 @@ import 'package:move_app/core/usecase/base_usecase.dart';
 import 'package:move_app/movies/domain/entities/movie_detail.dart';
 import 'package:move_app/movies/domain/repository/base_movies_repo.dart';
 
-class GetMovieDetailsUsecase
-    extends BaseUsecase<MovieDetail, MovieDetailsParameters> {
+class GetMovieDetailsUseCase
+    extends BaseUseCase<MovieDetail, MovieDetailsParameters> {
   final BaseMoviesRepo baseMoviesRepo;
 
-  GetMovieDetailsUsecase({required this.baseMoviesRepo});
+  GetMovieDetailsUseCase({required this.baseMoviesRepo});
   @override
   Future<Either<Failure, MovieDetail>> call(MovieDetailsParameters para) async {
     return await baseMoviesRepo.getMovieDetails(para);
