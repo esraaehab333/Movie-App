@@ -6,7 +6,7 @@ import 'package:move_app/movies/domain/entities/recommendatoin.dart';
 import 'package:move_app/movies/domain/repository/base_movies_repo.dart';
 
 class GetRecommendationUseCase
-    extends BaseUsecase<List<Recommendation>, RecommendationParameters> {
+    extends BaseUseCase<List<Recommendation>, RecommendationParameters> {
   final BaseMoviesRepo baseMoviesRepository;
 
   GetRecommendationUseCase(this.baseMoviesRepository);

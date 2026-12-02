@@ -10,11 +10,11 @@ import 'package:move_app/movies/presentation/controller/movies_events.dart';
 import 'package:move_app/movies/presentation/controller/movies_states.dart';
 
 class MoviesBloc extends Bloc<MoviesEvents, MoviesStates> {
-  final GetNowPlayingMoviesUsecase getNowPlayingMoviesUsecase;
+  final GetNowPlayingMoviesUseCase getNowPlayingMoviesUsecase;
 
-  final GetTopRatedMoviesUsecase getTopRatedMoviesUsecase;
+  final GetTopRatedMoviesUseCase getTopRatedMoviesUsecase;
 
-  final GetPopularMovieUsecase getPopularMovieUsecase;
+  final GetPopularMovieUseCase getPopularMovieUsecase;
 
   MoviesBloc(
     this.getNowPlayingMoviesUsecase,
@@ -30,7 +30,7 @@ class MoviesBloc extends Bloc<MoviesEvents, MoviesStates> {
 
   FutureOr<void> _getNowPlayingMovies(
       GetNowPlayingMoviesEvent event, Emitter<MoviesStates> emit) async {
-    final result = await getNowPlayingMoviesUsecase(const NoParemeters());
+    final result = await getNowPlayingMoviesUsecase(const NoParameters());
     result.fold(
       (l) => emit(
         state.copyWith(
@@ -49,7 +49,7 @@ class MoviesBloc extends Bloc<MoviesEvents, MoviesStates> {
 
   FutureOr<void> _getPopularMovies(
       GetPopularMoviesEvent event, Emitter<MoviesStates> emit) async {
-    final result = await getPopularMovieUsecase(const NoParemeters());
+    final result = await getPopularMovieUsecase(const NoParameters());
     result.fold(
       (l) => emit(
         state.copyWith(
@@ -68,7 +68,7 @@ class MoviesBloc extends Bloc<MoviesEvents, MoviesStates> {
 
   FutureOr<void> _getTopRatedMovies(
       GetTopRatedMoviesEvent event, Emitter<MoviesStates> emit) async {
-    final result = await getTopRatedMoviesUsecase(const NoParemeters());
+    final result = await getTopRatedMoviesUsecase(const NoParameters());
     result.fold(
       (l) => emit(
         state.copyWith(

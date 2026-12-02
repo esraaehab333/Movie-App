@@ -4,12 +4,12 @@ import 'package:move_app/core/usecase/base_usecase.dart';
 import 'package:move_app/movies/domain/entities/movie.dart';
 import 'package:move_app/movies/domain/repository/base_movies_repo.dart';
 
-class GetTopRatedMoviesUsecase extends BaseUsecase<List<Movie>, NoParemeters> {
+class GetTopRatedMoviesUseCase extends BaseUseCase<List<Movie>, NoParameters> {
   final BaseMoviesRepo baseMoviesRepo;
 
-  GetTopRatedMoviesUsecase({required this.baseMoviesRepo});
+  GetTopRatedMoviesUseCase({required this.baseMoviesRepo});
   @override
-  Future<Either<Failure, List<Movie>>> call(NoParemeters para) async {
+  Future<Either<Failure, List<Movie>>> call(NoParameters para) async {
     return await baseMoviesRepo.getTopRatedMovies();
   }
 }
