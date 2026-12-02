@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:move_app/core/services/services_locator.dart';
-import 'package:move_app/movies/presentation/screens/movies_screen.dart';
+import 'package:move_app/core/utils/app_colors.dart';
+import 'package:move_app/home/presentation/screens/home_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -21,31 +22,28 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const primaryColor = Color(0xFFE50914);
-    const scaffoldBg = Color(0xFF101014);
-
     return MaterialApp(
-      title: 'Movie App',
+      title: 'CineStream',
       debugShowCheckedModeBanner: false,
       theme: ThemeData.dark().copyWith(
-        scaffoldBackgroundColor: scaffoldBg,
-        primaryColor: primaryColor,
+        scaffoldBackgroundColor: AppColors.primaryBg,
+        primaryColor: AppColors.primaryAccent,
         colorScheme: const ColorScheme.dark(
-          primary: primaryColor,
-          surface: Color(0xFF1B1B22),
-          secondary: Colors.amber,
+          primary: AppColors.primaryAccent,
+          surface: AppColors.cardBg,
+          secondary: AppColors.gold,
         ),
         textTheme: GoogleFonts.poppinsTextTheme(ThemeData.dark().textTheme).apply(
-          bodyColor: Colors.white,
-          displayColor: Colors.white,
+          bodyColor: AppColors.textWhite,
+          displayColor: AppColors.textWhite,
         ),
         appBarTheme: const AppBarTheme(
-          backgroundColor: scaffoldBg,
+          backgroundColor: AppColors.primaryBg,
           elevation: 0,
           centerTitle: true,
         ),
       ),
-      home: const MainMoviesScreen(),
+      home: const HomeScreen(),
     );
   }
 }
