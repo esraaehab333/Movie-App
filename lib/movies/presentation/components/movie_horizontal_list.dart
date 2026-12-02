@@ -1,6 +1,7 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:move_app/core/utils/app_colors.dart';
 import 'package:move_app/core/utils/app_constances.dart';
 import 'package:move_app/movies/domain/entities/movie.dart';
 import 'package:move_app/movies/presentation/screens/movie_detail_screen.dart';
@@ -19,7 +20,7 @@ class MovieHorizontalList extends StatelessWidget {
         child: Center(
           child: Text(
             'No movies found.',
-            style: TextStyle(color: Colors.white54),
+            style: TextStyle(color: AppColors.textSubtle),
           ),
         ),
       );
@@ -32,7 +33,7 @@ class MovieHorizontalList extends StatelessWidget {
         child: ListView.builder(
           scrollDirection: Axis.horizontal,
           physics: const BouncingScrollPhysics(),
-          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          padding: const EdgeInsets.symmetric(horizontal: 20.0),
           itemCount: movies.length,
           itemBuilder: (context, index) {
             final movie = movies[index];
@@ -58,9 +59,9 @@ class _MovieCard extends StatelessWidget {
 
     return Container(
       width: 130.0,
-      margin: const EdgeInsets.only(right: 12.0),
+      margin: const EdgeInsets.only(right: 14.0),
       child: InkWell(
-        borderRadius: BorderRadius.circular(12.0),
+        borderRadius: BorderRadius.circular(16.0),
         onTap: () {
           Navigator.of(context).push(
             MaterialPageRoute(
@@ -78,7 +79,7 @@ class _MovieCard extends StatelessWidget {
                   height: 190.0,
                   width: 130.0,
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(12.0),
+                    borderRadius: BorderRadius.circular(16.0),
                     boxShadow: [
                       BoxShadow(
                         color: Colors.black.withValues(alpha: 0.4),
@@ -88,24 +89,24 @@ class _MovieCard extends StatelessWidget {
                     ],
                   ),
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(12.0),
+                    borderRadius: BorderRadius.circular(16.0),
                     child: (posterPath != null && posterPath.isNotEmpty)
                         ? CachedNetworkImage(
                             imageUrl: ApiConstance.imageUrl(posterPath),
                             fit: BoxFit.cover,
                             placeholder: (context, url) => Shimmer.fromColors(
-                              baseColor: const Color(0xFF1B1B22),
-                              highlightColor: const Color(0xFF2A2A35),
+                              baseColor: AppColors.shimmerBase,
+                              highlightColor: AppColors.shimmerHighlight,
                               child: Container(color: Colors.black),
                             ),
                             errorWidget: (context, url, error) => Container(
-                              color: const Color(0xFF1B1B22),
+                              color: AppColors.shimmerBase,
                               child: const Icon(Icons.broken_image,
                                   color: Colors.white24),
                             ),
                           )
                         : Container(
-                            color: const Color(0xFF1B1B22),
+                            color: AppColors.shimmerBase,
                             child: const Center(
                               child: Icon(Icons.movie,
                                   color: Colors.white24, size: 36),
@@ -130,12 +131,12 @@ class _MovieCard extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           const Icon(Icons.star_rounded,
-                              color: Colors.amber, size: 12.0),
+                              color: AppColors.gold, size: 12.0),
                           const SizedBox(width: 2.0),
                           Text(
                             movie.voteAverage.toStringAsFixed(1),
                             style: const TextStyle(
-                              color: Colors.white,
+                              color: AppColors.textWhite,
                               fontSize: 10.0,
                               fontWeight: FontWeight.w700,
                             ),
@@ -154,7 +155,7 @@ class _MovieCard extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
-                color: Colors.white,
+                color: AppColors.textWhite,
                 fontSize: 13.0,
                 fontWeight: FontWeight.w600,
               ),
@@ -166,7 +167,7 @@ class _MovieCard extends StatelessWidget {
               Text(
                 year,
                 style: const TextStyle(
-                  color: Colors.white54,
+                  color: AppColors.textSubtle,
                   fontSize: 11.0,
                   fontWeight: FontWeight.w400,
                 ),
@@ -188,14 +189,14 @@ class MovieSectionLoading extends StatelessWidget {
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         physics: const NeverScrollableScrollPhysics(),
-        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+        padding: const EdgeInsets.symmetric(horizontal: 20.0),
         itemCount: 5,
         itemBuilder: (context, index) {
           return Padding(
-            padding: const EdgeInsets.only(right: 12.0),
+            padding: const EdgeInsets.only(right: 14.0),
             child: Shimmer.fromColors(
-              baseColor: const Color(0xFF1B1B22),
-              highlightColor: const Color(0xFF2A2A35),
+              baseColor: AppColors.shimmerBase,
+              highlightColor: AppColors.shimmerHighlight,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -204,7 +205,7 @@ class MovieSectionLoading extends StatelessWidget {
                     width: 130.0,
                     decoration: BoxDecoration(
                       color: Colors.black,
-                      borderRadius: BorderRadius.circular(12.0),
+                      borderRadius: BorderRadius.circular(16.0),
                     ),
                   ),
                   const SizedBox(height: 8.0),
@@ -239,12 +240,12 @@ class MovieSectionError extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               const Icon(Icons.wifi_off_rounded,
-                  color: Colors.white38, size: 36.0),
+                  color: AppColors.textFaded, size: 36.0),
               const SizedBox(height: 8.0),
               Text(
                 message,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: Colors.white70),
+                style: const TextStyle(color: AppColors.textMuted),
               ),
             ],
           ),

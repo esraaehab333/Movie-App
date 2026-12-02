@@ -3,6 +3,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:move_app/core/utils/app_constances.dart';
 import 'package:move_app/core/utils/enum.dart';
 import 'package:move_app/movies/domain/entities/movie.dart';
@@ -36,11 +37,11 @@ class _NowPlayingComponentState extends State<NowPlayingComponent> {
             }
             return FadeIn(
               duration: const Duration(milliseconds: 500),
-              child: Stack(
+              child: Column(
                 children: [
                   CarouselSlider(
                     options: CarouselOptions(
-                      height: 460.0,
+                      height: 220.0,
                       viewportFraction: 1.0,
                       autoPlay: true,
                       autoPlayInterval: const Duration(seconds: 5),
@@ -58,21 +59,17 @@ class _NowPlayingComponentState extends State<NowPlayingComponent> {
                       },
                     ).toList(),
                   ),
-                  Positioned(
-                    bottom: 12.0,
-                    left: 0,
-                    right: 0,
-                    child: _CarouselIndicators(
-                      count: state.nowPlayingMovies.length,
-                      currentIndex: _currentIndex,
-                    ),
+                  const SizedBox(height: 10.0),
+                  _CarouselIndicators(
+                    count: state.nowPlayingMovies.length,
+                    currentIndex: _currentIndex,
                   ),
                 ],
               ),
             );
           case RequestState.error:
             return SizedBox(
-              height: 400.0,
+              height: 200.0,
               child: Center(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -116,181 +113,142 @@ class _HeroSlideItem extends StatelessWidget {
           ),
         );
       },
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          // Background Image
-          if (imagePath != null && imagePath.isNotEmpty)
-            CachedNetworkImage(
-              imageUrl: ApiConstance.imageUrl(imagePath),
-              fit: BoxFit.cover,
-              placeholder: (context, url) => Shimmer.fromColors(
-                baseColor: const Color(0xFF1B1B22),
-                highlightColor: const Color(0xFF2A2A35),
-                child: Container(color: Colors.black),
-              ),
-              errorWidget: (context, url, error) => Container(
-                color: const Color(0xFF1B1B22),
-                child: const Icon(Icons.movie, size: 60, color: Colors.white24),
-              ),
-            )
-          else
-            Container(
-              color: const Color(0xFF1B1B22),
-              child: const Icon(Icons.movie, size: 60, color: Colors.white24),
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 20.0),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(24.0),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.4),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
             ),
-
-          // Gradient Overlays
-          DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Colors.black.withValues(alpha: 0.6),
-                  Colors.transparent,
-                  Colors.black.withValues(alpha: 0.4),
-                  const Color(0xFF101014),
-                ],
-                stops: const [0.0, 0.25, 0.65, 1.0],
-              ),
-            ),
-          ),
-
-          // Content Details
-          Positioned(
-            bottom: 32.0,
-            left: 20.0,
-            right: 20.0,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                // Tag badge
+          ],
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(24.0),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              // Background Image
+              if (imagePath != null && imagePath.isNotEmpty)
+                CachedNetworkImage(
+                  imageUrl: ApiConstance.imageUrl(imagePath),
+                  fit: BoxFit.cover,
+                  placeholder: (context, url) => Shimmer.fromColors(
+                    baseColor: const Color(0xFF1B1B22),
+                    highlightColor: const Color(0xFF2A2A35),
+                    child: Container(color: Colors.black),
+                  ),
+                  errorWidget: (context, url, error) => Container(
+                    color: const Color(0xFF194941),
+                    child: const Icon(Icons.movie, size: 60, color: Colors.white24),
+                  ),
+                )
+              else
                 Container(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 10.0, vertical: 4.0),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFE50914).withValues(alpha: 0.9),
-                    borderRadius: BorderRadius.circular(20.0),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(
-                        Icons.play_circle_fill,
-                        color: Colors.white,
-                        size: 14.0,
-                      ),
-                      const SizedBox(width: 5.0),
-                      Text(
-                        'NOW PLAYING'.toUpperCase(),
-                        style: const TextStyle(
-                          fontSize: 11.0,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 1.2,
-                          color: Colors.white,
-                        ),
-                      ),
+                  color: const Color(0xFF194941),
+                  child: const Icon(Icons.movie, size: 60, color: Colors.white24),
+                ),
+
+              // Gradient Overlay
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Colors.black.withValues(alpha: 0.3),
+                      Colors.black.withValues(alpha: 0.75),
                     ],
                   ),
                 ),
-                const SizedBox(height: 10.0),
+              ),
 
-                // Movie Title
-                Text(
-                  movie.title,
-                  textAlign: TextAlign.center,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 24.0,
-                    fontWeight: FontWeight.w800,
-                    color: Colors.white,
-                    height: 1.2,
-                    shadows: [
-                      Shadow(
-                        blurRadius: 10.0,
-                        color: Colors.black,
-                        offset: Offset(0, 2),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 8.0),
-
-                // Info Pills (Rating & Year)
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+              // Details Content matching Screenshot 3
+              Positioned(
+                bottom: 20.0,
+                left: 20.0,
+                right: 20.0,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    if (movie.voteAverage > 0) ...[
-                      const Icon(Icons.star_rounded,
-                          color: Colors.amber, size: 16),
-                      const SizedBox(width: 4),
-                      Text(
-                        movie.voteAverage.toStringAsFixed(1),
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
+                    // FEATURED Tag Badge
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10.0, vertical: 4.0),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFFB800),
+                        borderRadius: BorderRadius.circular(12.0),
+                      ),
+                      child: Text(
+                        'FEATURED',
+                        style: GoogleFonts.poppins(
+                          fontSize: 10.0,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 0.5,
+                          color: Colors.black,
                         ),
                       ),
-                      const SizedBox(width: 12),
-                    ],
-                    if (year.isNotEmpty) ...[
-                      Container(
-                        width: 4,
-                        height: 4,
-                        decoration: const BoxDecoration(
-                          color: Colors.white54,
-                          shape: BoxShape.circle,
-                        ),
+                    ),
+                    const SizedBox(height: 8.0),
+
+                    // Title
+                    Text(
+                      movie.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: GoogleFonts.poppins(
+                        fontSize: 24.0,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.white,
                       ),
-                      const SizedBox(width: 12),
-                      Text(
-                        year,
-                        style: const TextStyle(
-                          color: Colors.white70,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ],
+                    ),
+                    const SizedBox(height: 4.0),
+
+                    // Info row: Rating, Year, Subtitle
+                    Row(
+                      children: [
+                        if (movie.voteAverage > 0) ...[
+                          const Icon(Icons.star_rounded,
+                              color: Color(0xFFFFB800), size: 16),
+                          const SizedBox(width: 4),
+                          Text(
+                            movie.voteAverage.toStringAsFixed(1),
+                            style: GoogleFonts.poppins(
+                              color: Colors.white,
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            '·',
+                            style: TextStyle(
+                              color: Colors.white.withValues(alpha: 0.6),
+                              fontSize: 14,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                        ],
+                        if (year.isNotEmpty) ...[
+                          Text(
+                            year,
+                            style: TextStyle(
+                              color: Colors.white.withValues(alpha: 0.8),
+                              fontSize: 13,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
                   ],
                 ),
-                const SizedBox(height: 14.0),
-
-                // Action Button
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 18.0, vertical: 8.0),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.18),
-                    borderRadius: BorderRadius.circular(20.0),
-                    border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.3),
-                      width: 1,
-                    ),
-                  ),
-                  child: const Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(Icons.info_outline, color: Colors.white, size: 16),
-                      SizedBox(width: 6),
-                      Text(
-                        'Movie Details',
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
@@ -308,7 +266,6 @@ class _CarouselIndicators extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (count <= 1) return const SizedBox.shrink();
-    // Display up to 8 dots max
     final displayCount = count > 8 ? 8 : count;
 
     return Row(
@@ -321,7 +278,7 @@ class _CarouselIndicators extends StatelessWidget {
           width: isActive ? 20.0 : 6.0,
           height: 6.0,
           decoration: BoxDecoration(
-            color: isActive ? const Color(0xFFE50914) : Colors.white24,
+            color: isActive ? const Color(0xFFFF5636) : Colors.white24,
             borderRadius: BorderRadius.circular(3.0),
           ),
         );
@@ -335,12 +292,18 @@ class _NowPlayingLoadingWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Shimmer.fromColors(
-      baseColor: const Color(0xFF1B1B22),
-      highlightColor: const Color(0xFF2A2A35),
-      child: Container(
-        height: 460.0,
-        color: Colors.black,
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20.0),
+      child: Shimmer.fromColors(
+        baseColor: const Color(0xFF1B1B22),
+        highlightColor: const Color(0xFF2A2A35),
+        child: Container(
+          height: 220.0,
+          decoration: BoxDecoration(
+            color: Colors.black,
+            borderRadius: BorderRadius.circular(24.0),
+          ),
+        ),
       ),
     );
   }
